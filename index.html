@@ -4,67 +4,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PropVex | Property. Value. Experience.</title>
-<meta name="description" content="PropVex provides professional property sourcing, buyer advisory and real estate solutions.">
+<title>PropVex | No Brokerage. Just a Fee.</title>
+<meta name="description" content="Discover premium properties across India with PropVex. Professional property sourcing, buyer advisory and seller solutions. No brokerage. Just a transparent professional fee.">
 <style>
+:root{--gold:#b89555;--ink:#263238;--muted:#737b80;--cream:#faf9f6;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#101820;color:#fff}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #34404a}
-.logo{font-size:27px;font-weight:bold;color:#d8b875}
-nav a{color:white;text-decoration:none;margin-left:22px;font-size:14px}
-.hero{padding:105px 8%;min-height:520px;background:linear-gradient(110deg,#101820,#263b4b)}
-.hero small{color:#d8b875;letter-spacing:3px}
-h1{font-size:clamp(42px,7vw,72px);max-width:750px;margin:24px 0}
-p{line-height:1.8;color:#c5cbd0;max-width:650px}
-.btn{display:inline-block;margin-top:24px;padding:15px 25px;background:#d8b875;color:#101820;text-decoration:none;font-weight:bold}
-section{padding:65px 8%}
-h2{font-size:32px;color:#d8b875}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{padding:28px;background:#1c2934;border:1px solid #394652}
-.card h3{color:#d8b875}
-footer{padding:35px 8%;background:#0b1117;color:#aaa}
-a{overflow-wrap:anywhere}
-@media(max-width:600px){nav{display:none}.hero{padding:75px 7%}}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--cream)}
+a{text-decoration:none;color:inherit}
+header{height:78px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:10;box-shadow:0 2px 15px #00000008}
+.logo{font-size:27px;font-weight:800;letter-spacing:2px;color:#263238}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:28px;align-items:center;font-size:13px}
+nav a:hover{color:var(--gold)}
+.navbtn,.goldbtn{background:var(--gold);color:white;padding:14px 22px;border-radius:3px;font-size:13px;font-weight:bold;display:inline-block}
+.hero{min-height:590px;display:flex;align-items:center;padding:85px 8%;background:linear-gradient(90deg,#17242bdc 0%,#17242b91 48%,#17242b08 100%),url('https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{max-width:650px;color:white}
+.eyebrow{letter-spacing:4px;font-size:11px;color:#e5c990;font-weight:bold}
+h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,68px);font-weight:normal;line-height:1.12;margin:23px 0}
+.hero p{font-size:16px;line-height:1.8;color:#f2f2f2;max-width:540px}
+.hero .goldbtn{margin-top:22px}
+.promise{text-align:center;background:white;padding:35px 15px;border-bottom:1px solid #eee}
+.promise h2{margin:0;font-family:Georgia,serif;font-size:clamp(27px,4vw,39px);letter-spacing:1px}
+.promise h2 span{color:var(--gold)}
+.promise p{color:var(--muted);font-size:13px;margin-bottom:0}
+.section{padding:80px 8%}
+.center{text-align:center}
+.kicker{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:3px}
+h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,43px);font-weight:normal;margin:14px 0}
+.intro{color:var(--muted);line-height:1.8;max-width:680px;margin:0 auto 38px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:white;border:1px solid #eee;overflow:hidden}
+.card img{width:100%;height:225px;object-fit:cover;display:block}
+.cardbody{padding:24px}
+.card h3{font-family:Georgia,serif;font-size:23px;font-weight:normal;margin:0 0 12px}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.link{color:var(--gold);font-size:13px;font-weight:bold}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;background:#f1eee7}
+.about img{width:100%;height:430px;object-fit:cover}
+.about p{color:#687176;line-height:1.9;font-size:15px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:35px}
+.feature{background:white;padding:28px;border:1px solid #eee}
+.feature b{font-family:Georgia,serif;font-size:20px;font-weight:normal}
+.feature p{font-size:13px;line-height:1.7;color:var(--muted)}
+.contact{background:#263238;color:white;text-align:center}
+.contact p{color:#d5d9da;line-height:1.8}
+.contact .goldbtn{margin-top:20px}
+footer{background:#172126;color:#ddd;padding:42px 8%}
+.foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer p{color:#aab1b3;font-size:13px;line-height:1.8}
+footer a{color:#e4c58e}
+.mobile-note{font-size:12px;color:#aab1b3;margin-top:28px}
+@media(max-width:800px){
+header{padding:0 5%;height:68px}
+nav{gap:12px;font-size:11px}
+.navbtn{padding:10px}
+.cards{grid-template-columns:1fr 1fr}
+.about{grid-template-columns:1fr}
+.about img{height:300px}
+.features{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+nav a:not(.navbtn){display:none}
+.hero{min-height:540px;padding:65px 7%;background-position:58% center}
+.cards{grid-template-columns:1fr}
+.section{padding:60px 6%}
+.promise{padding:28px 10px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">PROPVEX.</div>
+<a class="logo" href="#">PROP<span>VEX</span>.</a>
 <nav>
-<a href="#about">About</a>
 <a href="#services">Services</a>
-<a href="#contact">Contact</a>
+<a href="#properties">Properties</a>
+<a href="#about">About</a>
+<a class="navbtn" href="#contact">Connect With Us</a>
 </nav>
 </header>
-<div class="hero">
-<small>PROPERTY. VALUE. EXPERIENCE.</small>
-<h1>Real Estate Decisions. Made Smarter.</h1>
-<p>Your property journey deserves more than traditional brokerage. Discover a transparent, professional approach to property sourcing, acquisition and advisory.</p>
-<a class="btn" href="#contact">DISCUSS YOUR REQUIREMENT</a>
+
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow">REAL ESTATE ADVISORY · INDIA</div>
+<h1>Discover Exceptional Properties. Experience Better Decisions.</h1>
+<p>From Mumbai's premium addresses to property opportunities across India, PropVex brings a more transparent and professional approach to real estate.</p>
+<a class="goldbtn" href="#contact">EXPLORE YOUR PROPERTY OPTIONS →</a>
 </div>
-<section id="about">
-<h2>A Better Property Experience</h2>
-<p>PropVex is a real estate advisory and property solutions venture focused on helping buyers and sellers make informed property decisions with transparency and professional support.</p>
 </section>
-<section id="services">
-<h2>Our Services</h2>
+
+<div class="promise">
+<h2>NO BROKERAGE. <span>JUST A FEE.</span></h2>
+<p>Transparent professional services. Mutually agreed fees. No hidden charges.</p>
+</div>
+
+<section class="section center" id="services">
+<div class="kicker">WHAT WE DO</div>
+<h2>Property Solutions, Designed Around You</h2>
+<p class="intro">Whether you are buying, selling or searching for an investment opportunity, PropVex helps you navigate the property journey with clarity and professional support.</p>
 <div class="cards">
-<div class="card"><h3>Property Discovery</h3><p>Find properties matching your requirements and budget.</p></div>
-<div class="card"><h3>Buyer Advisory</h3><p>Professional support throughout your property acquisition journey.</p></div>
-<div class="card"><h3>Seller Solutions</h3><p>Connect with relevant property buyers and explore selling opportunities.</p></div>
-<div class="card"><h3>Property Sourcing</h3><p>Customized property sourcing based on your needs and preferences.</p></div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Luxury residential interior">
+<div class="cardbody"><h3>Buy a Property</h3><p>Find properties aligned with your budget, location and lifestyle requirements.</p><a class="link" href="#contact">SHARE BUYING REQUIREMENTS →</a></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" alt="Premium property exterior">
+<div class="cardbody"><h3>Sell a Property</h3><p>Present your property to relevant buyers with professional assistance.</p><a class="link" href="#contact">DISCUSS YOUR PROPERTY →</a></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Luxury apartment">
+<div class="cardbody"><h3>Property Sourcing</h3><p>We source properties based on your specific requirements and investment objectives.</p><a class="link" href="#contact">REQUEST PROPERTY SOURCING →</a></div>
+</div>
 </div>
 </section>
-<section id="contact">
-<h2>Let's Connect</h2>
-<p>Tell us what you are looking for. Let's explore the right property opportunity together.</p>
-<a class="btn" href="mailto:propvex.india@gmail.com">CONTACT PROPVEX</a>
+
+<section class="section about" id="about">
+<div>
+<div class="kicker">THE PROPVEX APPROACH</div>
+<h2>A More Transparent Real Estate Experience</h2>
+<p>We believe property decisions deserve professional guidance, clear communication and transparent commercial terms.</p>
+<p>PropVex works with buyers, sellers and investors to identify opportunities and support property acquisition and selling requirements.</p>
+<p>Our model is simple: no traditional brokerage charged to clients. We agree on a professional service fee in advance, based on the scope of work.</p>
+<a class="goldbtn" href="#contact">LET'S DISCUSS YOUR REQUIREMENT</a>
+</div>
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85" alt="Elegant luxury home interior">
 </section>
+
+<section class="section center" id="properties">
+<div class="kicker">OUR MARKET PRESENCE</div>
+<h2>Rooted in Mumbai. Connected Across India.</h2>
+<p class="intro">Our initial focus is Mumbai and the Mumbai Metropolitan Region, with property sourcing and advisory opportunities across India.</p>
+<div class="cards">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=80" alt="Mumbai skyline">
+<div class="cardbody"><h3>Mumbai & MMR</h3><p>Residential, luxury, investment and selected commercial property opportunities.</p></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80" alt="Premium Indian residential property">
+<div class="cardbody"><h3>Across India</h3><p>Property discovery and sourcing based on client location and requirements.</p></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Premium home">
+<div class="cardbody"><h3>Investment Opportunities</h3><p>Explore property options with a clear understanding of your objectives.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section center" style="background:#f1eee7">
+<div class="kicker">WHY PROPVEX</div>
+<h2>Clarity. Transparency. Professionalism.</h2>
+<div class="features">
+<div class="feature"><b>No Traditional Brokerage</b><p>Our clients pay an agreed professional service fee, not traditional brokerage.</p></div>
+<div class="feature"><b>Transparent Terms</b><p>Service scope, fee and applicable conditions are discussed before engagement.</p></div>
+<div class="feature"><b>Client-Focused Sourcing</b><p>Property search and sourcing guided by your stated requirements.</p></div>
+</div>
+</section>
+
+<section class="section contact" id="contact">
+<div class="kicker">START A CONVERSATION</div>
+<h2>Tell Us What You're Looking For.</h2>
+<p>Buying, selling, investing or sourcing a property?<br>Let's discuss your requirements.</p>
+<a class="goldbtn" href="mailto:propvex.india@gmail.com?subject=Property%20Requirement%20-%20PropVex">EMAIL PROPVEX →</a>
+<p style="margin-top:28px">propvex.india@gmail.com</p>
+</section>
+
 <footer>
-<strong>PROPVEX</strong><br><br>
-Property. Value. Experience.<br>
-Email: propvex.india@gmail.com<br><br>
-© 2026 PropVex. All rights reserved.
+<div class="foot">
+<div><a class="logo" href="#" style="color:white">PROP<span>VEX</span>.</a><p>Property. Value. Experience.<br>Professional Property Advisory & Solutions</p></div>
+<div><b>Explore</b><p><a href="#services">Our Services</a><br><a href="#properties">Our Markets</a><br><a href="#about">About PropVex</a></p></div>
+<div><b>Contact</b><p>propvex.india@gmail.com<br>India</p></div>
+</div>
+<div class="mobile-note">© 2026 PropVex. All rights reserved. Service fees and terms are agreed separately before engagement. Any applicable third-party referral or partner compensation will be disclosed.</div>
 </footer>
 </body>
 </html>
