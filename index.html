@@ -71,6 +71,62 @@ nav a:not(.navbtn){display:none}
 .section{padding:60px 6%}
 .promise{padding:28px 10px}
 }
+  
+.enquiry-form {
+  max-width: 760px;
+  margin: 35px auto 0;
+  text-align: left;
+  background: #fff;
+  color: #263238;
+  padding: 30px;
+  border-radius: 6px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.enquiry-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  font: 14px Arial;
+  margin-bottom: 17px;
+  background: #fff;
+}
+
+.enquiry-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.enquiry-form button {
+  border: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiry-form {
+    padding: 20px;
+  }
+}
+  
 </style>
 </head>
 <body>
@@ -161,13 +217,98 @@ nav a:not(.navbtn){display:none}
 </div>
 </section>
 
+
 <section class="section contact" id="contact">
-<div class="kicker">START A CONVERSATION</div>
-<h2>Tell Us What You're Looking For.</h2>
-<p>Buying, selling, investing or sourcing a property?<br>Let's discuss your requirements.</p>
-<a class="goldbtn" href="mailto:propvex.india@gmail.com?subject=Property%20Requirement%20-%20PropVex">EMAIL PROPVEX →</a>
-<p style="margin-top:28px">propvex.india@gmail.com</p>
+  <div class="kicker">START A CONVERSATION</div>
+  <h2>Tell Us What You're Looking For.</h2>
+  <p>Buying, selling, investing or sourcing a property?<br>
+  Share your requirements with PropVex.</p>
+
+  <form class="enquiry-form" action="https://formsubmit.co/propvex.india@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New Property Enquiry - PropVex">
+    <input type="hidden" name="_template" value="table">
+
+    <div class="form-grid">
+      <div>
+        <label>Full Name *</label>
+        <input type="text" name="Full Name" placeholder="Your name" required>
+      </div>
+      <div>
+        <label>Mobile Number *</label>
+        <input type="tel" name="Mobile Number" placeholder="Your contact number" required>
+      </div>
+      <div>
+        <label>Email Address *</label>
+        <input type="email" name="Email" placeholder="Your email" required>
+      </div>
+      <div>
+        <label>Enquiry Type *</label>
+        <select name="Enquiry Type" required>
+          <option value="">Select requirement</option>
+          <option>Buy a Property</option>
+          <option>Sell a Property</option>
+          <option>Property Investment</option>
+          <option>Property Sourcing</option>
+        </select>
+      </div>
+      <div>
+        <label>Property Type *</label>
+        <select name="Property Type" required>
+          <option value="">Select property type</option>
+          <option>Residential Apartment / Flat</option>
+          <option>Independent House / Villa</option>
+          <option>Plot / Land</option>
+          <option>Commercial Office</option>
+          <option>Retail Shop / Showroom</option>
+          <option>Industrial Property</option>
+          <option>Warehouse / Logistics</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label>BHK Configuration</label>
+        <select name="BHK Configuration">
+          <option value="">Select configuration</option>
+          <option>Studio</option>
+          <option>1 BHK</option>
+          <option>2 BHK</option>
+          <option>3 BHK</option>
+          <option>4 BHK</option>
+          <option>5 BHK</option>
+          <option>6+ BHK</option>
+          <option>Not Applicable</option>
+        </select>
+      </div>
+      <div>
+        <label>Preferred City *</label>
+        <input type="text" name="City" placeholder="e.g. Mumbai" required>
+      </div>
+      <div>
+        <label>Area / Locality *</label>
+        <input type="text" name="Preferred Area" placeholder="e.g. Andheri, Bandra" required>
+      </div>
+      <div>
+        <label>Preferred Project</label>
+        <input type="text" name="Preferred Project" placeholder="Project name">
+      </div>
+      <div>
+        <label>Approximate Budget</label>
+        <input type="text" name="Budget" placeholder="e.g. ₹1 Cr – ₹1.5 Cr">
+      </div>
+    </div>
+
+    <label>Additional Requirements</label>
+    <textarea name="Message" placeholder="Tell us more about your requirements..."></textarea>
+
+    <button class="goldbtn" type="submit">SUBMIT PROPERTY ENQUIRY →</button>
+    <p style="color:#737b80;font-size:12px;margin-top:15px">
+      Your information will be used to respond to your enquiry.
+    </p>
+  </form>
+
+  <p style="margin-top:28px">propvex.india@gmail.com</p>
 </section>
+  
 
 <footer>
 <div class="foot">
