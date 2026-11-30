@@ -515,6 +515,73 @@ nav a:not(.navbtn){display:none}
   </div>
 </section>
   
+<section class="pvx-section" id="pvx-sell-property">
+  <div class="pvx-wrap">
+    <h2>Sell Your Property with PropVex</h2>
+    <p>Connect with genuine property buyers through a transparent property-selling process.</p>
+
+    <form id="pvx-property-form">
+      <label>Property Title</label>
+      <input type="text" name="title" placeholder="e.g. 2 BHK Apartment in Mumbai" required>
+
+      <label>Property Type</label>
+      <select name="property_type" id="pvx-property-type" required>
+        <option value="">Select Property Type</option>
+        <option>Flat</option>
+        <option>Apartment</option>
+        <option>House</option>
+        <option>Villa</option>
+        <option>Plot / Land</option>
+        <option>Commercial</option>
+        <option>Shop</option>
+        <option>Office</option>
+        <option>Other</option>
+      </select>
+
+      <input type="text" name="other_type" id="pvx-other-type"
+        placeholder="Enter your property type" style="display:none;">
+
+      <label>Property Location</label>
+      <input type="text" name="location" placeholder="Area, City" required>
+
+      <label>Property Area</label>
+      <input type="text" name="area" placeholder="e.g. 1200 sq. ft." required>
+
+      <label>Expected Selling Price</label>
+      <input type="text" name="price" placeholder="Enter expected price" required>
+
+      <label>Bedrooms and Bathrooms (if applicable)</label>
+      <input type="text" name="specifications" placeholder="e.g. 2 BHK, 2 Bathrooms">
+
+      <label>Property Description</label>
+      <textarea name="description" placeholder="Describe your property"></textarea>
+
+      <label>Upload Property Images</label>
+      <input type="file" name="property_images" accept="image/*" multiple required>
+
+      <label>Owner Name</label>
+      <input type="text" name="owner_name" required>
+
+      <label>Contact Number</label>
+      <input type="tel" name="phone" required>
+
+      <label>Email Address</label>
+      <input type="email" name="email">
+
+      <button type="submit" class="pvx-btn">Submit Property</button>
+    </form>
+  </div>
+</section>
+
+<script>
+document.getElementById('pvx-property-type').addEventListener('change', function () {
+  const other = document.getElementById('pvx-other-type');
+  other.style.display = this.value === 'Other' ? 'block' : 'none';
+  other.required = this.value === 'Other';
+});
+</script>
+  
+  
 <footer>
 <div class="foot">
 <div><a class="logo" href="#" style="color:white">PROP<span>VEX</span>.</a><p>Property. Value. Experience.<br>Professional Property Advisory & Solutions</p></div>
