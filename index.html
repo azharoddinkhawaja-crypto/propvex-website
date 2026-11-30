@@ -331,9 +331,39 @@ nav a:not(.navbtn){display:none}
         <label>Approximate Budget</label>
         <input type="text" name="Budget" placeholder="e.g. ₹1 Cr – ₹1.5 Cr">
       </div>
+    
+    </div>
+
+    <div id="pvx-seller-fields" style="display:none;">
+      <h3>Property Details for Sale</h3>
+
+      <label>Property Title *</label>
+      <input type="text" name="Property Title"
+        placeholder="e.g. 2 BHK Apartment in Bandra">
+
+      <label>Expected Selling Price *</label>
+      <input type="text" name="Expected Selling Price"
+        placeholder="e.g. ₹1.5 Crore">
+
+      <label>Property Area *</label>
+      <input type="text" name="Property Area"
+        placeholder="e.g. 1250 sq. ft.">
+
+      <label>Property Description</label>
+      <textarea name="Property Description"
+        placeholder="Describe your property, condition, features and other details..."></textarea>
+    </div>
+
+    <div id="pvx-other-property" style="display:none;">
+      <label>Specify Property Type *</label>
+      <input type="text" name="Other Property Type"
+        placeholder="Enter your property type">
     </div>
 
     <label>Additional Requirements</label>
+    
+
+
     <textarea name="Message" placeholder="Tell us more about your requirements..."></textarea>
 
     <button class="goldbtn" type="submit">SUBMIT PROPERTY ENQUIRY →</button>
@@ -342,6 +372,41 @@ nav a:not(.navbtn){display:none}
     </p>
   </form>
 
+<script>
+const enquiryType = document.querySelector(
+  '.enquiry-form select[name="Enquiry Type"]'
+);
+
+const propertyType = document.querySelector(
+  '.enquiry-form select[name="Property Type"]'
+);
+
+const sellerFields = document.getElementById('pvx-seller-fields');
+const otherProperty = document.getElementById('pvx-other-property');
+
+function updateSellerFields() {
+  const isSelling = enquiryType.value === 'Sell a Property';
+
+  sellerFields.style.display = isSelling ? 'block' : 'none';
+
+  sellerFields.querySelectorAll('input, textarea').forEach(field => {
+    field.required = isSelling &&
+      field.name !== 'Property Description';
+  });
+}
+
+function updateOtherProperty() {
+  const showOther = propertyType.value === 'Other';
+
+  otherProperty.style.display = showOther ? 'block' : 'none';
+
+  otherProperty.querySelector('input').required = showOther;
+}
+
+enquiryType.addEventListener('change', updateSellerFields);
+propertyType.addEventListener('change', updateOtherProperty);
+</script>
+  
   <p style="margin-top:28px">propvex.india@gmail.com</p>
 </section>
   
@@ -515,28 +580,6 @@ nav a:not(.navbtn){display:none}
   </div>
 </section>
   
-<section class="pvx-section" id="pvx-sell-property">
-  <div class="pvx-wrap">
-    <h2>Sell Your Property with PropVex</h2>
-    <p>Connect with genuine property buyers through a transparent property-selling process.</p>
-
-    <form id="pvx-property-form">
-      <label>Property Title</label>
-      <input type="text" name="title" placeholder="e.g. 2 BHK Apartment in Mumbai" required>
-
-      <label>Property Type</label>
-      <select name="property_type" id="pvx-property-type" required>
-        <option value="">Select Property Type</option>
-        <option>Flat</option>
-        <option>Apartment</option>
-        <option>House</option>
-        <option>Villa</option>
-        <option>Plot / Land</option>
-        <option>Commercial</option>
-        <option>Shop</option>
-        <option>Office</option>
-        <option>Other</option>
-      </select>
 
       <input type="text" name="other_type" id="pvx-other-type"
         placeholder="Enter your property type" style="display:none;">
