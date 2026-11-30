@@ -373,39 +373,7 @@ nav a:not(.navbtn){display:none}
   </form>
 
 <script>
-const enquiryType = document.querySelector(
-  '.enquiry-form select[name="Enquiry Type"]'
-);
 
-const propertyType = document.querySelector(
-  '.enquiry-form select[name="Property Type"]'
-);
-
-const sellerFields = document.getElementById('pvx-seller-fields');
-const otherProperty = document.getElementById('pvx-other-property');
-
-function updateSellerFields() {
-  const isSelling = enquiryType.value === 'Sell a Property';
-
-  sellerFields.style.display = isSelling ? 'block' : 'none';
-
-  sellerFields.querySelectorAll('input, textarea').forEach(field => {
-    field.required = isSelling &&
-      field.name !== 'Property Description';
-  });
-}
-
-function updateOtherProperty() {
-  const showOther = propertyType.value === 'Other';
-
-  otherProperty.style.display = showOther ? 'block' : 'none';
-
-  otherProperty.querySelector('input').required = showOther;
-}
-
-enquiryType.addEventListener('change', updateSellerFields);
-propertyType.addEventListener('change', updateOtherProperty);
-</script>
   
   <p style="margin-top:28px">propvex.india@gmail.com</p>
 </section>
@@ -581,48 +549,53 @@ propertyType.addEventListener('change', updateOtherProperty);
 </section>
   
 
-      <input type="text" name="other_type" id="pvx-other-type"
-        placeholder="Enter your property type" style="display:none;">
-
-      <label>Property Location</label>
-      <input type="text" name="location" placeholder="Area, City" required>
-
-      <label>Property Area</label>
-      <input type="text" name="area" placeholder="e.g. 1200 sq. ft." required>
-
-      <label>Expected Selling Price</label>
-      <input type="text" name="price" placeholder="Enter expected price" required>
-
-      <label>Bedrooms and Bathrooms (if applicable)</label>
-      <input type="text" name="specifications" placeholder="e.g. 2 BHK, 2 Bathrooms">
-
-      <label>Property Description</label>
-      <textarea name="description" placeholder="Describe your property"></textarea>
-
-      <label>Upload Property Images</label>
-      <input type="file" name="property_images" accept="image/*" multiple required>
-
-      <label>Owner Name</label>
-      <input type="text" name="owner_name" required>
-
-      <label>Contact Number</label>
-      <input type="tel" name="phone" required>
-
-      <label>Email Address</label>
-      <input type="email" name="email">
-
-      <button type="submit" class="pvx-btn">Submit Property</button>
-    </form>
-  </div>
-</section>
-
+   
 <script>
-document.getElementById('pvx-property-type').addEventListener('change', function () {
-  const other = document.getElementById('pvx-other-type');
-  other.style.display = this.value === 'Other' ? 'block' : 'none';
-  other.required = this.value === 'Other';
-});
+const enquiryType = document.querySelector(
+  '.enquiry-form select[name="Enquiry Type"]'
+);
+
+const propertyType = document.querySelector(
+  '.enquiry-form select[name="Property Type"]'
+);
+
+const sellerFields = document.getElementById('pvx-seller-fields');
+const otherProperty = document.getElementById('pvx-other-property');
+
+function updateSellerFields() {
+  if (!enquiryType || !sellerFields) return;
+
+  const isSelling = enquiryType.value === 'Sell a Property';
+  sellerFields.style.display = isSelling ? 'block' : 'none';
+
+  sellerFields.querySelectorAll('input, textarea').forEach(field => {
+    field.required = isSelling &&
+      field.name !== 'Property Description';
+  });
+}
+
+function updateOtherProperty() {
+  if (!propertyType || !otherProperty) return;
+
+  const showOther = propertyType.value === 'Other';
+  otherProperty.style.display = showOther ? 'block' : 'none';
+
+  const otherInput = otherProperty.querySelector('input');
+  if (otherInput) otherInput.required = showOther;
+}
+
+if (enquiryType) {
+  enquiryType.addEventListener('change', updateSellerFields);
+}
+
+if (propertyType) {
+  propertyType.addEventListener('change', updateOtherProperty);
+}
+
+updateSellerFields();
+updateOtherProperty();
 </script>
+  
   
   
 <footer>
