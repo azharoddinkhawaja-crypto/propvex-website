@@ -636,6 +636,60 @@ nav a:not(.navbtn){display:none}
     </div>
   </div>
 </div>
+  </section>
+
+<section class="section pvx-analyser-home" id="ai-deal-analyser">
+  
+<div class="pvx-home-panel pvx-analyser pvx-analyser-full">
+  <div class="kicker">PROPERTY INTELLIGENCE</div>
+  <h2>AI Deal Analyser</h2>
+  <p>Explore a property's potential before making a decision.</p>
+
+  <div class="pvx-analyser-layout">
+    <div class="pvx-analyser-form">
+
+      <label>Property Location</label>
+      <input type="text" id="pvx-location" placeholder="City, area or locality">
+
+      <label>Property Type</label>
+      <select id="pvx-property-type">
+        <option value="">Select property type</option>
+        <option>Residential Apartment</option>
+        <option>Independent House / Villa</option>
+        <option>Commercial Property</option>
+        <option>Plot / Land</option>
+      </select>
+
+      <label>Property Area (sq. ft.)</label>
+      <input type="number" id="pvx-area" placeholder="e.g. 1200">
+
+      <label>Expected Property Price (₹)</label>
+      <input type="number" id="pvx-price" placeholder="e.g. 8500000">
+
+      <button type="button" class="pvx-analyse-btn"
+        onclick="document.getElementById('pvx-analysis-result').innerText='AI analysis engine is under development. Detailed property analysis will be available soon.'">
+        Analyse Property →
+      </button>
+    </div>
+
+    <div class="pvx-analysis-output">
+      <h3>AI Analysis Results</h3>
+      <div id="pvx-analysis-result">
+        <p>Your property analysis will appear here.</p>
+        <ul>
+          <li>Estimated Market Value</li>
+          <li>Fair Purchase Price</li>
+          <li>Location Assessment</li>
+          <li>Investment Potential</li>
+          <li>Risk Assessment</li>
+          <li>BUY / CONSIDER / AVOID Verdict</li>
+        </ul>
+        <small>AI-powered analysis coming soon.</small>
+      </div>
+    </div>
+  </div>
+</div>
+  
 </section>
   
   
