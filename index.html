@@ -170,6 +170,78 @@ nav a:not(.navbtn){display:none}
     grid-template-columns: 1fr;
   }
 }
+  
+/* PropVex AI Deal Analyser - Full Width */
+.pvx-analyser-full {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 35px auto;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #e6e0d4;
+  border-radius: 16px;
+}
+
+.pvx-analyser-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 25px;
+}
+
+.pvx-analyser-form,
+.pvx-analysis-output {
+  padding: 24px;
+  border-radius: 12px;
+  background: #f8f8f8;
+}
+
+.pvx-analyser-full label {
+  display: block;
+  margin: 14px 0 7px;
+  font-weight: 600;
+}
+
+.pvx-analyser-full input,
+.pvx-analyser-full select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+
+.pvx-analyse-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  background: #bd974b;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pvx-analysis-output {
+  border: 1px solid #e6dfd0;
+}
+
+.pvx-analysis-output h3 {
+  color: #142b46;
+}
+
+@media (max-width: 700px) {
+  .pvx-analyser-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pvx-analyser-full {
+    padding: 18px;
+  }
+}
+  
 </style>
 </head>
 <body>
@@ -459,32 +531,58 @@ nav a:not(.navbtn){display:none}
 </div>
 
 <div class="pvx-home-panel pvx-analyser">
+
+<div class="pvx-home-panel pvx-analyser pvx-analyser-full">
   <div class="kicker">PROPERTY INTELLIGENCE</div>
   <h2>AI Deal Analyser</h2>
   <p>Explore a property's potential before making a decision.</p>
 
-  <label>Property Location</label>
-  <input type="text" placeholder="City, area or locality">
+  <div class="pvx-analyser-layout">
+    <div class="pvx-analyser-form">
 
-  <label>Property Type</label>
-  <select>
-    <option value="">Select property type</option>
-    <option>Residential Apartment</option>
-    <option>Independent House / Villa</option>
-    <option>Commercial Property</option>
-    <option>Plot / Land</option>
-  </select>
+      <label>Property Location</label>
+      <input type="text" id="pvx-location" placeholder="City, area or locality">
 
-  <label>Property Area (sq. ft.)</label>
-  <input type="number" placeholder="e.g. 1200">
+      <label>Property Type</label>
+      <select id="pvx-property-type">
+        <option value="">Select property type</option>
+        <option>Residential Apartment</option>
+        <option>Independent House / Villa</option>
+        <option>Commercial Property</option>
+        <option>Plot / Land</option>
+      </select>
 
-  <label>Expected Property Price (₹)</label>
-  <input type="number" placeholder="e.g. 8500000">
+      <label>Property Area (sq. ft.)</label>
+      <input type="number" id="pvx-area" placeholder="e.g. 1200">
 
-  <p><strong>AI analysis engine is being developed.</strong> Analysis results will be enabled in the next phase.</p>
+      <label>Expected Property Price (₹)</label>
+      <input type="number" id="pvx-price" placeholder="e.g. 8500000">
+
+      <button type="button" class="pvx-analyse-btn"
+        onclick="document.getElementById('pvx-analysis-result').innerText='AI analysis engine is under development. Detailed property analysis will be available soon.'">
+        Analyse Property →
+      </button>
+    </div>
+
+    <div class="pvx-analysis-output">
+      <h3>AI Analysis Results</h3>
+      <div id="pvx-analysis-result">
+        <p>Your property analysis will appear here.</p>
+        <ul>
+          <li>Estimated Market Value</li>
+          <li>Fair Purchase Price</li>
+          <li>Location Assessment</li>
+          <li>Investment Potential</li>
+          <li>Risk Assessment</li>
+          <li>BUY / CONSIDER / AVOID Verdict</li>
+        </ul>
+        <small>AI-powered analysis coming soon.</small>
+      </div>
+    </div>
+  </div>
 </div>
-
 </section>
+  
   
 
 <style>
