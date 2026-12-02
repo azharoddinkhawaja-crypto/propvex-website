@@ -587,7 +587,7 @@ nav a:not(.navbtn){display:none}
 </div>
 
 
-
+</section>
 
 <section class="section pvx-analyser-home" id="ai-deal-analyser">
   
@@ -603,13 +603,17 @@ nav a:not(.navbtn){display:none}
       <input type="text" id="pvx-location" placeholder="City, area or locality">
 
       <label>Property Type</label>
-      <select id="pvx-property-type">
-        <option value="">Select property type</option>
-        <option>Residential Apartment</option>
-        <option>Independent House / Villa</option>
-        <option>Commercial Property</option>
-        <option>Plot / Land</option>
-      </select>
+<select id="pvx-property-type">
+  <option value="">Select property type</option>
+  <option value="1bhk">1 BHK Apartment</option>
+  <option value="2bhk">2 BHK Apartment</option>
+  <option value="3bhk">3 BHK Apartment</option>
+  <option value="4bhk">4 BHK Apartment</option>
+  <option value="5bhk">5 BHK or Larger Apartment</option>
+  <option value="villa">Independent House / Villa</option>
+  <option value="commercial">Commercial Property</option>
+  <option value="plot">Plot / Land</option>
+</select>
 
       <label>Property Area (sq. ft.)</label>
       <input type="number" id="pvx-area" placeholder="e.g. 1200">
