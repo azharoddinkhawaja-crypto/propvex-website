@@ -241,6 +241,62 @@ nav a:not(.navbtn){display:none}
     padding: 18px;
   }
 }
+
+/* PROP VEX - FINAL HOMEPAGE LAYOUT FIX */
+
+#contact.pvx-home-tools {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#contact.pvx-home-tools > .pvx-home-panel {
+  display: block !important;
+  position: relative !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto 25px !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+#contact .pvx-analyser-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 24px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#contact .pvx-analyser-form,
+#contact .pvx-analysis-output {
+  position: static !important;
+  float: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+#contact .pvx-analyser-full input,
+#contact .pvx-analyser-full select {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 700px) {
+  #contact .pvx-analyser-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
   
 </style>
 </head>
