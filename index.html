@@ -19,7 +19,7 @@ nav{display:flex;gap:28px;align-items:center;font-size:13px}
 nav a:hover{color:var(--gold)}
 .navbtn,.goldbtn{background:var(--gold);color:white;padding:14px 22px;border-radius:3px;font-size:13px;font-weight:bold;display:inline-block}
 .hero{min-height:590px;display:flex;align-items:center;padding:85px 8%;background:linear-gradient(90deg,#17242bdc 0%,#17242b91 48%,#17242b08 100%),url('images/mumbai-skyline.png') center/cover}
-.hero-content{max-width:650px;color:white}
+.hero-content{display:none}
 .eyebrow{letter-spacing:4px;font-size:11px;color:#e5c990;font-weight:bold}
 h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,68px);font-weight:normal;line-height:1.12;margin:23px 0}
 .hero p{font-size:16px;line-height:1.8;color:#f2f2f2;max-width:540px}
@@ -126,7 +126,50 @@ nav a:not(.navbtn){display:none}
     padding: 20px;
   }
 }
-  
+  /* PROPVEX HOMEPAGE ENQUIRY + AI LAYOUT */
+.pvx-home-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 20px;
+  align-items: start;
+}
+
+.pvx-home-panel {
+  background: #101820;
+  border: 1px solid #c9a45c;
+  border-radius: 12px;
+  padding: 28px;
+  min-width: 0;
+}
+
+.pvx-home-panel h2 {
+  color: #d6b36b;
+  margin-bottom: 18px;
+}
+
+.pvx-home-panel p {
+  line-height: 1.7;
+}
+
+.pvx-analyser input,
+.pvx-analyser select,
+.pvx-analyser textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .pvx-home-tools {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
@@ -254,13 +297,16 @@ nav a:not(.navbtn){display:none}
 </section>
 
 
-<section class="section contact" id="contact">
+<section class="section contact pvx-home-tools" id="contact">
+  
+  <div class="pvx-home-panel">
+    
   <div class="kicker">START A CONVERSATION</div>
   <h2>Tell Us What You're Looking For.</h2>
   <p>Buying, selling, investing or sourcing a property?<br>
   Share your requirements with PropVex.</p>
 
-  <form class="enquiry-form" action="https://formsubmit.co/propvex.india@gmail.com" method="POST">
+  <form class="enquiry-form" action="https://formsubmit.co/propvex.india@gmail.com" method="POST" enctype="multipart/form-data">
     <input type="hidden" name="_subject" value="New Property Enquiry - PropVex">
     <input type="hidden" name="_template" value="table">
 
@@ -352,6 +398,42 @@ nav a:not(.navbtn){display:none}
       <label>Property Description</label>
       <textarea name="Property Description"
         placeholder="Describe your property, condition, features and other details..."></textarea>
+
+      <div class="seller-uploads">
+
+  <h3>Property Photos (Up to 4)</h3>
+
+  <label>Property Photo 1</label>
+  <input type="file" name="Property Photo 1"
+    accept="image/jpeg,image/png,image/webp">
+
+  <label>Property Photo 2</label>
+  <input type="file" name="Property Photo 2"
+    accept="image/jpeg,image/png,image/webp">
+
+  <label>Property Photo 3</label>
+  <input type="file" name="Property Photo 3"
+    accept="image/jpeg,image/png,image/webp">
+
+  <label>Property Photo 4</label>
+  <input type="file" name="Property Photo 4"
+    accept="image/jpeg,image/png,image/webp">
+
+  <h3>Property Documents</h3>
+  <label>Property Documents (PDF)</label>
+  <input type="file" name="Property Documents"
+    accept=".pdf,application/pdf">
+
+  <label>Ownership Documents (Optional)</label>
+  <input type="file" name="Ownership Documents"
+    accept=".pdf,application/pdf">
+
+  <p style="font-size:12px;color:#aaa">
+    Upload clear files. Combined upload size must not exceed 10 MB.
+    Please do not upload Aadhaar, PAN or bank details.
+  </p>
+
+      </div>
     </div>
 
     <div id="pvx-other-property" style="display:none;">
@@ -370,12 +452,38 @@ nav a:not(.navbtn){display:none}
     <p style="color:#737b80;font-size:12px;margin-top:15px">
       Your information will be used to respond to your enquiry.
     </p>
-  </form>
+    </form>
 
-<script>
-
-  
   <p style="margin-top:28px">propvex.india@gmail.com</p>
+
+</div>
+
+<div class="pvx-home-panel pvx-analyser">
+  <div class="kicker">PROPERTY INTELLIGENCE</div>
+  <h2>AI Deal Analyser</h2>
+  <p>Explore a property's potential before making a decision.</p>
+
+  <label>Property Location</label>
+  <input type="text" placeholder="City, area or locality">
+
+  <label>Property Type</label>
+  <select>
+    <option value="">Select property type</option>
+    <option>Residential Apartment</option>
+    <option>Independent House / Villa</option>
+    <option>Commercial Property</option>
+    <option>Plot / Land</option>
+  </select>
+
+  <label>Property Area (sq. ft.)</label>
+  <input type="number" placeholder="e.g. 1200">
+
+  <label>Expected Property Price (₹)</label>
+  <input type="number" placeholder="e.g. 8500000">
+
+  <p><strong>AI analysis engine is being developed.</strong> Analysis results will be enabled in the next phase.</p>
+</div>
+
 </section>
   
 
