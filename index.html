@@ -297,7 +297,39 @@ nav a:not(.navbtn){display:none}
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
-  
+  /* PROPVEX HOMEPAGE TOOLS */
+.pvx-home-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  align-items: stretch;
+}
+
+.pvx-home-tools-grid > .pvx-home-tools,
+.pvx-home-tools-grid > .pvx-analyser-home {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.pvx-home-tools-grid .pvx-home-panel {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .pvx-home-tools-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 25px auto;
+    padding: 0 15px;
+  }
+}
 </style>
 </head>
 <body>
@@ -424,7 +456,7 @@ nav a:not(.navbtn){display:none}
 </div>
 </section>
 
-
+<div class="pvx-home-tools-grid">
 <section class="section contact pvx-home-tools" id="contact">
   
   <div class="pvx-home-panel">
